@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para mi amor, Carolina 💖 | Nuestro 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F0F7FF',
+            rosa: {
+              suave: '#FCE7F3',
+              pastel: '#FBCFE8',
+              medio: '#F472B6'
+            },
+            dorado: {
+              suave: '#93C5FD',
+              oscuro: '#2563EB'
+            },
+            burdeos: {
+              DEFAULT: '#1E40AF',
+              oscuro: '#172554',
+              claro: '#3B82F6'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(160deg, #EFF6FF 0%, #DBEAFE 52%, #FCE7F3 100%);
+      color: #172554;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fondo animado de partículas (Stitch, ositos, corazones y destellos) */
+    #bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -36px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.75) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.48; }
+      85% { opacity: 0.36; }
+      100% { transform: translateY(-112vh) scale(1.18) rotate(22deg); opacity: 0; }
+    }
+
+    /* Glassmorphism + desenfoque de fondo */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      box-shadow: 0 12px 32px rgba(30, 64, 175, 0.10);
+    }
+
+    #main-content {
+      transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.modal-open #main-content {
+      filter: blur(6px) saturate(1.08);
+      transform: scale(0.985);
+    }
+
+    /* Crossfade entre pestañas */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .tab-panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Magnification (lupa / zoom interactivo) */
+    .magnify-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .magnify-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 28px rgba(107, 29, 52, 0.14);
+    }
+    .magnify-btn:active {
+      transform: scale(0.96);
+    }
+
+    .zoom-stage {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-radius: 1rem;
+    }
+    .zoom-stage.is-zoomed {
+      cursor: zoom-out;
+    }
+    .zoom-stage img {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .zoom-stage.is-zoomed img {
+      transform: scale(2.15);
+    }
+
+    /* Modal */
+    #modal-overlay {
+      background: rgba(74, 17, 34, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #modal-overlay.open {
+      opacity: 1;
+    }
+
+    #modal-box {
+      transform-origin: center center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Calendario y sobres */
+    .advent-box.opened {
+      background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(219,234,254,0.92) 100%);
+      border-color: #60A5FA;
+    }
+
+    /* Navegación inferior fija estilo cápsula Stitch & Angel */
+    .bottom-nav {
+      background: linear-gradient(90deg, rgba(219, 234, 254, 0.94) 0%, rgba(240, 247, 255, 0.96) 50%, rgba(252, 231, 243, 0.94) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 2px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 -10px 30px rgba(59, 130, 246, 0.16), 0 -2px 12px rgba(244, 114, 182, 0.16);
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+    @media (min-width: 768px) {
+      .bottom-nav {
+        max-width: 520px;
+        margin: 0 auto 14px auto;
+        border: 2px solid rgba(96, 165, 250, 0.55);
+        border-radius: 1.75rem;
+        box-shadow: 0 12px 32px rgba(59, 130, 246, 0.22), 0 4px 16px rgba(244, 114, 182, 0.18);
+      }
+    }
+    .nav-btn {
+      color: rgba(30, 64, 175, 0.55);
+    }
+    .nav-btn.active {
+      color: #1E40AF;
+      font-weight: 700;
+    }
+    .nav-btn.active .nav-icon-wrap {
+      background: linear-gradient(135deg, #3B82F6 0%, #EC4899 100%);
+      color: #FFFFFF;
+      transform: translateY(-4px) scale(1.1);
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Raspa y gana canvas */
+    #scratch-canvas {
+      touch-action: none;
+      cursor: grab;
+      border-radius: 1rem;
+    }
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Rompecabezas 3x3 */
+    .puzzle-tile {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      background-repeat: no-repeat;
+      user-select: none;
+    }
+    .puzzle-tile:active {
+      transform: scale(0.95);
+    }
+
+    /* Canvas de confeti / fuegos artificiales (encima del overlay) */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Pulso suave para el botón de música */
+    .music-playing {
+      animation: pulseGold 2s infinite;
+    }
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(230, 194, 122, 0.75); }
+      70% { box-shadow: 0 0 0 12px rgba(230, 194, 122, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(230, 194, 122, 0); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Temporizador Stitch & Angel */
+    .stitch-timer-card {
+      background: linear-gradient(145deg, rgba(224, 242, 254, 0.88) 0%, rgba(252, 231, 243, 0.86) 55%, rgba(237, 233, 254, 0.90) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 18px 40px rgba(59, 130, 246, 0.16), 0 0 0 4px rgba(244, 114, 182, 0.14);
+    }
+
+    .stitch-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.88) 100%);
+      border: 1.5px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 6px 14px rgba(59, 130, 246, 0.12);
+      position: relative;
+      overflow: visible;
+    }
+
+    .stitch-box::before,
+    .stitch-box::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      width: 9px;
+      height: 10px;
+      background: #60a5fa;
+      border-radius: 50% 50% 0 0;
+      border: 1px solid #3b82f6;
+      z-index: -1;
+    }
+    .stitch-box::before {
+      left: 5px;
+      transform: rotate(-28deg);
+    }
+    .stitch-box::after {
+      right: 5px;
+      transform: rotate(28deg);
+    }
+
+    .stitch-box-pink::before,
+    .stitch-box-pink::after {
+      background: #f472b6;
+      border-color: #ec4899;
+    }
+
+    .stitch-progress-bar {
+      background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 35%, #a78bfa 68%, #f472b6 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3.2s linear infinite;
+    }
+
+    .sparkle-twinkle {
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Boleto Dorado VIP */
+    .golden-ticket {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 28%, #F59E0B 52%, #FCD34D 78%, #FFFBEB 100%);
+      border: 2px solid #B45309;
+      border-radius: 1rem;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      color: #451A03;
+    }
+
+    .golden-ticket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 48%, transparent 70%);
+      transform: translateX(-100%);
+      animation: ticketShine 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ticketShine {
+      0%, 35% { transform: translateX(-100%); }
+      75%, 100% { transform: translateX(120%); }
+    }
+
+    .ticket-notch-top,
+    .ticket-notch-bottom {
+      position: absolute;
+      left: 72px;
+      width: 16px;
+      height: 16px;
+      background: #F0F7FF;
+      border: 2px solid #B45309;
+      border-radius: 9999px;
+      z-index: 2;
+      transform: translateX(-50%);
+    }
+    .ticket-notch-top { top: -9px; }
+    .ticket-notch-bottom { bottom: -9px; }
+  </style>
+</head>
+<body class="pb-24 relative">
+  <!-- Fondo animado de partículas -->
+  <div id="bg-particles"></div>
+
+  <!-- Canvas de confeti y fuegos artificiales -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] px-4 py-2 rounded-full bg-burdeos text-crema text-xs font-medium shadow-xl pointer-events-none opacity-0 transition-opacity duration-300 text-center max-w-[90vw]"></div>
+
+  <!-- Audio de fondo y controles de música + volumen -->
+  <audio id="bg-music" loop preload="none"></audio>
+  <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-40 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border-2 border-blue-300/70 shadow-lg">
+    <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volumen de música"
+      class="w-16 sm:w-20 h-1.5 accent-pink-500 cursor-pointer" />
+    <button id="music-toggle" type="button" aria-label="Controlar música"
+      class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-pink-500 text-white shadow flex items-center justify-center text-base active:scale-95 transition shrink-0">
+      <span id="music-icon-on" class="hidden">🔊</span>
+      <span id="music-icon-off">🎵</span>
+    </button>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main id="main-content" class="relative z-10 max-w-md md:max-w-2xl mx-auto px-4 sm:px-6 pt-16 sm:pt-8 space-y-5">
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 1: INICIO & CONTADOR EN VIVO       -->
+    <!-- ========================================== -->
+    <section id="tab-inicio" class="tab-panel active visible space-y-5">
+      <div class="text-center space-y-1.5 pt-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-rosa-suave border border-dorado-suave/60 text-burdeos text-[11px] font-semibold tracking-wider uppercase">
+          Cerrando nuestro 2026 ✨
+        </span>
+        <h1 class="font-serif text-3xl md:text-4xl font-bold text-burdeos leading-tight">
+          Para mi chiquita, Carolina 💖
+        </h1>
+      </div>
+
+      <div class="stitch-timer-card relative rounded-3xl p-5 pt-10 text-center space-y-4 overflow-hidden">
+        <!-- Flor hawaiana esquina superior izquierda -->
+        <svg width="34" height="34" viewBox="0 0 40 40" class="sparkle-twinkle absolute top-2.5 left-2.5 pointer-events-none" aria-hidden="true">
+          <circle cx="20" cy="11" r="7" fill="#f472b6" opacity="0.9"/>
+          <circle cx="28" cy="17" r="7" fill="#fb7185" opacity="0.9"/>
+          <circle cx="25" cy="27" r="7" fill="#f472b6" opacity="0.9"/>
+          <circle cx="15" cy="27" r="7" fill="#fb7185" opacity="0.9"/>
+          <circle cx="12" cy="17" r="7" fill="#f472b6" opacity="0.9"/>
+          <circle cx="20" cy="20" r="4.5" fill="#fde047"/>
+        </svg>
+
+        <!-- Corazones / mini Angel esquina superior derecha -->
+        <div class="sparkle-twinkle absolute top-2.5 right-3 flex items-center gap-1 pointer-events-none">
+          <img id="stitch-img-side" src="" alt="Stitch y Angel" class="hidden w-9 h-9 object-contain rounded-xl shadow-sm" />
+          <span id="stitch-svg-side" class="text-xl" aria-hidden="true">🌺💖</span>
+        </div>
+
+        <span class="sparkle-twinkle absolute bottom-12 left-2 text-xs pointer-events-none" style="animation-delay: 0.6s;">✨</span>
+        <span class="sparkle-twinkle absolute bottom-14 right-2 text-xs pointer-events-none" style="animation-delay: 1.2s;">💙</span>
+
+        <div class="space-y-1 relative z-10">
+          <p class="text-xs uppercase tracking-widest text-blue-700 font-bold">💙 Llevamos juntos 💖</p>
+          <p class="text-[11px] text-burdeos/75 font-medium">Desde el 14 de febrero de 2026 • 11:00 AM</p>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2 pt-1 relative z-10">
+          <div class="stitch-box rounded-2xl py-3 px-1">
+            <div id="cnt-months" class="font-serif text-2xl font-bold text-blue-800 leading-none">0</div>
+            <div class="text-[10px] text-blue-700/80 mt-1 font-semibold">Meses</div>
+          </div>
+          <div class="stitch-box rounded-2xl py-3 px-1">
+            <div id="cnt-days" class="font-serif text-2xl font-bold text-blue-800 leading-none">0</div>
+            <div class="text-[10px] text-blue-700/80 mt-1 font-semibold">Días</div>
+          </div>
+          <div class="stitch-box rounded-2xl py-3 px-1">
+            <div id="cnt-hours" class="font-serif text-2xl font-bold text-blue-800 leading-none">00</div>
+            <div class="text-[10px] text-blue-700/80 mt-1 font-semibold">Horas</div>
+          </div>
+          <div class="stitch-box rounded-2xl py-3 px-1">
+            <div id="cnt-minutes" class="font-serif text-2xl font-bold text-blue-800 leading-none">00</div>
+            <div class="text-[10px] text-blue-700/80 mt-1 font-semibold">Min</div>
+          </div>
+          <div class="stitch-box stitch-box-pink rounded-2xl py-3 px-1">
+            <div id="cnt-seconds" class="font-serif text-2xl font-bold text-pink-600 leading-none">00</div>
+            <div class="text-[10px] text-pink-600/85 mt-1 font-semibold">Seg</div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso hacia el primer año -->
+        <div class="pt-2 space-y-2 text-left relative z-10">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-semibold text-blue-900">Camino a nuestro primer año (14 de feb 2027)</span>
+            <span id="progress-percent" class="font-bold text-pink-600">0.00%</span>
+          </div>
+          <div class="w-full h-4 bg-white/80 rounded-full overflow-visible border border-blue-300/80 p-0.5 relative shadow-inner">
+            <div id="progress-bar" class="h-full rounded-full stitch-progress-bar transition-all duration-700 relative" style="width: 0%;">
+              <span class="absolute -right-2.5 top-1/2 -translate-y-1/2 text-sm drop-shadow-sm select-none">💙</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de bienvenida / accesos rápidos -->
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-lg font-bold text-burdeos italic">Holis mi amorcito 🥺❤️</h2>
+          <span class="text-xl" title="Ohana significa familia">💙</span>
+        </div>
+        <p class="text-xs leading-relaxed text-burdeos/80">
+          Quién iba a decir que después de quedarnos conversando hasta las 2 AM un día cualquiera, hoy estaríamos cerrando este 2026 juntos. Aquí te hice este rinconcito solo para ti, con nuestros recuerdos, mini-juegos, cartitas y una sorpresa para el 31 a las 23:59.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="switchTab('calendario')" class="magnify-btn py-2.5 px-3 rounded-2xl bg-burdeos text-crema text-xs font-medium shadow-md">
+            🎁 Ver Recuerdos
+          </button>
+          <button type="button" onclick="switchTab('juegos')" class="magnify-btn py-2.5 px-3 rounded-2xl bg-rosa-suave text-burdeos border border-dorado-suave/60 text-xs font-medium">
+            🎲 Jugar un rato
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Playlist con QR y botón Escuchar -->
+      <div class="glass-card rounded-3xl p-5 text-center space-y-3 border-2 border-blue-300/60 relative overflow-hidden">
+        <span class="sparkle-twinkle absolute top-3 left-3 text-sm pointer-events-none">🎵</span>
+        <span class="sparkle-twinkle absolute top-3 right-3 text-sm pointer-events-none" style="animation-delay: 0.7s;">💙</span>
+
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold tracking-wider uppercase border border-blue-300/70">
+            Nuestra Playlist
+          </span>
+          <h3 class="font-serif text-xl font-bold text-burdeos italic">
+            Para que me recuerdes amor 💖
+          </h3>
+          <p class="text-[11px] text-burdeos/75 leading-relaxed">
+            Escanea el QR o toca el botón para escuchar las canciones que me hacen pensar en ti.
+          </p>
+        </div>
+
+        <div class="mx-auto w-36 h-36 p-2 bg-white rounded-2xl border-2 border-blue-300/80 shadow-md flex items-center justify-center">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=1E40AF&bgcolor=FFFFFF&data=https%3A%2F%2Fopen.spotify.com%2Fplaylist%2F5PHX6MnJ7r3q5CHBCbxlIo%3Fsi%3D9c9298c9b5ea4907%26pt%3D25c6f61090908a6f394f53aa9c73b013"
+            alt="Código QR de la playlist"
+            class="w-full h-full rounded-xl object-contain"
+          />
+        </div>
+
+        <a
+          href="https://open.spotify.com/playlist/5PHX6MnJ7r3q5CHBCbxlIo?si=9c9298c9b5ea4907&pt=25c6f61090908a6f394f53aa9c73b013"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="magnify-btn inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-pink-500 text-white text-xs font-semibold shadow-md"
+        >
+          <span>🎧</span>
+          <span>Escuchar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 2: CALENDARIO DE ADVIENTO (6)      -->
+    <!-- ========================================== -->
+    <section id="tab-calendario" class="tab-panel space-y-4">
+      <div class="text-center space-y-1 pt-2">
+        <h2 class="font-serif text-2xl font-bold text-burdeos">Nuestros Recuerdos 2026</h2>
+        <p class="text-xs text-burdeos/75">Toca cada casilla para abrirla y toca la foto para hacer zoom 🔍✨</p>
+      </div>
+
+      <div id="advent-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 3: MINI-JUEGOS INTERACTIVOS        -->
+    <!-- ========================================== -->
+    <section id="tab-juegos" class="tab-panel space-y-5">
+      <div class="text-center space-y-1 pt-2">
+        <h2 class="font-serif text-2xl font-bold text-burdeos">Mini-Juegos para Ti</h2>
+        <p class="text-xs text-burdeos/75">A ver qué tanto te acuerdas de nosotros, chiquita 🎮💖</p>
+      </div>
+
+      <!-- 1. Quiz -->
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold text-burdeos">💘 Quiz de Nosotros</h3>
+          <span id="quiz-progress" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rosa-suave text-burdeos">1 / 5</span>
+        </div>
+        <div id="quiz-container" class="space-y-3"></div>
+      </div>
+
+      <!-- 2. Raspa y Gana -->
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold text-burdeos">✨ Raspa y Gana</h3>
+          <button type="button" onclick="resetScratchCard()" class="text-[11px] font-medium text-dorado-oscuro underline">Reiniciar</button>
+        </div>
+        <p class="text-[11px] text-burdeos/70">Pasa tu dedo sobre la lámina dorada para descubrir tu mensaje secreto y un vale para 2027.</p>
+
+        <div class="relative w-full h-40 rounded-2xl overflow-hidden border-2 border-dorado-suave/60 shadow-inner bg-gradient-to-br from-burdeos to-burdeos-claro flex items-center justify-center p-4 text-center">
+          <div class="select-none space-y-1.5">
+            <span class="text-2xl">💖🎟️</span>
+            <p class="font-serif italic text-base font-bold text-crema leading-snug">
+              "Eres lo mejor que me pasó en este 2026, mi niña"
+            </p>
+            <p class="text-[11px] text-dorado-suave font-medium">
+              Vale por ida a Mr. Joy + frappés + cine
+            </p>
+          </div>
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. Rompecabezas 3x3 -->
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold text-burdeos">🧩 Rompecabezas 3x3</h3>
+          <span id="puzzle-moves" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rosa-suave text-burdeos">Movimientos: 0</span>
+        </div>
+        <p class="text-[11px] text-burdeos/70">Toca las piezas junto al espacio vacío para ordenar nuestra foto.</p>
+
+        <div id="puzzle-board" class="grid grid-cols-3 gap-1.5 w-64 h-64 mx-auto p-1.5 rounded-2xl bg-burdeos/10 border-2 border-dorado-suave/60 shadow-inner"></div>
+
+        <div class="flex justify-center gap-2 pt-1">
+          <button type="button" onclick="shufflePuzzle()" class="magnify-btn px-4 py-2 rounded-2xl bg-burdeos text-crema text-xs font-medium shadow">
+            🔀 Mezclar de nuevo
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Mini-Juego 2D: Stitch Atrapa Corazones -->
+      <div class="glass-card rounded-3xl p-4 space-y-3 border-2 border-blue-300/60">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold text-burdeos">💙 Stitch Atrapa Corazones</h3>
+          <span id="stitch-game-score" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-300/60">Puntos: 0</span>
+        </div>
+        <p class="text-[11px] text-burdeos/75">Mueve a Stitch con tu dedo, el mouse o las flechas para atrapar 💖 y 🌺 y esquivar las ⛈️.</p>
+
+        <div class="relative w-full h-64 rounded-2xl overflow-hidden border-2 border-blue-300/80 bg-gradient-to-b from-sky-200 via-blue-100 to-pink-100 shadow-inner">
+          <canvas id="stitch-game-canvas" class="w-full h-full block touch-none"></canvas>
+          <div id="stitch-game-overlay" class="absolute inset-0 bg-blue-950/35 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center gap-3">
+            <span class="text-4xl drop-shadow">💙🌺</span>
+            <p class="text-xs font-semibold text-white drop-shadow">¡Ayuda a Stitch a juntar amor para Carolina!</p>
+            <button type="button" onclick="startStitchGame()" class="magnify-btn px-5 py-2 rounded-2xl bg-gradient-to-r from-blue-600 to-pink-500 text-white text-xs font-bold shadow-lg">
+              ▶️ Jugar
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex gap-2">
+            <button type="button" id="stitch-left-btn" class="px-4 py-2 rounded-xl bg-blue-100 text-blue-900 font-bold text-xs border border-blue-300 active:scale-95">⬅️</button>
+            <button type="button" id="stitch-right-btn" class="px-4 py-2 rounded-xl bg-blue-100 text-blue-900 font-bold text-xs border border-blue-300 active:scale-95">➡️</button>
+          </div>
+          <span id="stitch-game-lives" class="text-xs font-semibold text-pink-600">❤️❤️❤️</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 4: BUZÓN DE CARTITAS               -->
+    <!-- ========================================== -->
+    <section id="tab-cartas" class="tab-panel space-y-4">
+      <div class="text-center space-y-1 pt-2">
+        <h2 class="font-serif text-2xl font-bold text-burdeos">Buzón de Cartitas</h2>
+        <p class="text-xs text-burdeos/75">"Ábrela cuando..." — Toca un sobre para abrirlo 💌</p>
+      </div>
+
+      <div id="envelopes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 5: 31 DE DICIEMBRE 23:59           -->
+    <!-- ========================================== -->
+    <section id="tab-anio-nuevo" class="tab-panel space-y-4">
+      <div class="text-center space-y-1 pt-2">
+        <h2 class="font-serif text-2xl font-bold text-burdeos">31 de Diciembre • 23:59</h2>
+        <p class="text-xs text-burdeos/75">Una sorpresa especial para despedir el 2026 🎆</p>
+      </div>
+
+      <!-- Estado Bloqueado con fondo Blur -->
+      <div id="nye-locked" class="relative glass-card rounded-3xl p-6 text-center overflow-hidden">
+        <div class="absolute inset-0 p-6 flex flex-col justify-center items-center opacity-35 blur-md select-none pointer-events-none">
+          <h3 class="font-serif text-2xl font-bold text-burdeos">FELIZ AÑO MI AMOR</h3>
+          <p class="text-xs mt-2">Mi querida Carolina, gracias por este hermoso 2026 juntos...</p>
+        </div>
+
+        <div class="relative z-10 space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-burdeos/10 border-2 border-dorado-suave flex items-center justify-center text-3xl shadow-inner backdrop-blur-sm">
+            🔒
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-serif text-xl font-bold text-burdeos italic">Falta poquito, mi amor...</h3>
+            <p class="text-xs text-burdeos/80">Esta carta se desbloqueará automáticamente el 31 de diciembre de 2026 a las 23:59.</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 pt-1">
+            <div class="bg-crema/90 rounded-2xl py-2.5 border border-dorado-suave/50 shadow-sm">
+              <div id="nye-days" class="font-serif text-xl font-bold text-burdeos">00</div>
+              <div class="text-[10px] text-burdeos/65">Días</div>
+            </div>
+            <div class="bg-crema/90 rounded-2xl py-2.5 border border-dorado-suave/50 shadow-sm">
+              <div id="nye-hours" class="font-serif text-xl font-bold text-burdeos">00</div>
+              <div class="text-[10px] text-burdeos/65">Horas</div>
+            </div>
+            <div class="bg-crema/90 rounded-2xl py-2.5 border border-dorado-suave/50 shadow-sm">
+              <div id="nye-minutes" class="font-serif text-xl font-bold text-burdeos">00</div>
+              <div class="text-[10px] text-burdeos/65">Min</div>
+            </div>
+            <div class="bg-crema/90 rounded-2xl py-2.5 border border-dorado-suave/50 shadow-sm">
+              <div id="nye-seconds" class="font-serif text-xl font-bold text-burdeos-claro">00</div>
+              <div class="text-[10px] text-burdeos/65">Seg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado Desbloqueado: SOLO EL BOTÓN -->
+      <div id="nye-unlocked" class="hidden glass-card rounded-3xl p-6 space-y-4 border-2 border-dorado-suave text-center relative overflow-hidden">
+        <div class="inline-block px-3 py-1 rounded-full bg-dorado-suave/30 text-burdeos text-[11px] font-semibold tracking-wider uppercase">
+          Bienvenido 2027 ✨
+        </div>
+        <h3 class="font-serif text-3xl font-bold text-burdeos leading-tight">
+          FELIZ AÑO MI AMOR 🎉❤️
+        </h3>
+        <p class="text-xs text-burdeos/80">
+          Llegó el momento, mi chiquita. Toca el botón para ver tu sorpresa.
+        </p>
+        <button type="button" onclick="startNYEIntro()"
+          class="magnify-btn w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-blue-600 text-white text-sm font-bold shadow-lg">
+          🎁 Abrir mi carta de Año Nuevo
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- OVERLAY: CONTADOR 3-2-1 + 2027 + CARTA     -->
+  <!-- ========================================== -->
+  <div id="nye-intro-overlay" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
+    <div class="w-full max-w-md text-center space-y-4">
+      <!-- Fase 1: Contador 3 segundos -->
+      <div id="nye-countdown-stage" class="space-y-2">
+        <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Preparada, mi amor...</p>
+        <div id="nye-countdown-num" class="font-serif text-8xl font-bold text-amber-300 drop-shadow-[0_0_25px_rgba(251,191,36,0.8)] animate-pulse">
+          3
+        </div>
+      </div>
+
+      <!-- Fase 2: 2027 Dorado + Carta -->
+      <div id="nye-letter-stage" class="hidden space-y-4 max-h-[85vh] overflow-y-auto px-1">
+        <div class="space-y-1">
+          <div class="font-serif text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 drop-shadow-lg">
+            2027
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-white">FELIZ AÑO MI AMOR 🎉❤️</h3>
+        </div>
+
+        <div id="nye-modal-letter-body" class="text-left text-xs leading-relaxed text-slate-100 space-y-3 bg-white/10 backdrop-blur-md p-5 rounded-3xl border border-amber-300/50 shadow-2xl"></div>
+
+        <div class="flex gap-2 justify-center pt-1">
+          <button type="button" onclick="launchFireworksBurst()"
+            class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-pink-500 text-white text-xs font-bold shadow-lg active:scale-95 transition">
+            🎆 Más fuegos artificiales
+          </button>
+          <button type="button" onclick="closeNYEIntro()"
+            class="px-4 py-2.5 rounded-2xl bg-white/15 text-white border border-white/30 text-xs font-semibold active:scale-95 transition">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL GENÉRICO                             -->
+  <!-- ========================================== -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div id="modal-box" class="bg-crema/95 w-full max-w-sm rounded-3xl shadow-2xl border-2 border-dorado-suave overflow-hidden">
+      <div class="flex justify-between items-center px-5 py-3.5 bg-burdeos text-crema">
+        <h3 id="modal-title" class="font-serif text-base font-bold truncate pr-2">Título</h3>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-crema/15 flex items-center justify-center text-crema font-bold text-sm active:scale-90 transition">
+          ✕
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 max-h-[75vh] overflow-y-auto space-y-3 text-burdeos"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- NAVEGACIÓN INFERIOR FIJA                   -->
+  <!-- ========================================== -->
+  <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 px-2 py-2">
+    <div class="max-w-md md:max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <button type="button" data-tab="inicio" onclick="switchTab('inicio')" class="nav-btn active flex flex-col items-center gap-0.5 py-1 text-burdeos/55 transition">
+        <span class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base transition-all">🏠</span>
+        <span class="text-[10px] font-medium">Inicio</span>
+      </button>
+      <button type="button" data-tab="calendario" onclick="switchTab('calendario')" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-burdeos/55 transition">
+        <span class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base transition-all">🎁</span>
+        <span class="text-[10px] font-medium">Recuerdos</span>
+      </button>
+      <button type="button" data-tab="juegos" onclick="switchTab('juegos')" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-burdeos/55 transition">
+        <span class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base transition-all">🎮</span>
+        <span class="text-[10px] font-medium">Juegos</span>
+      </button>
+      <button type="button" data-tab="cartas" onclick="switchTab('cartas')" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-burdeos/55 transition">
+        <span class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base transition-all">💌</span>
+        <span class="text-[10px] font-medium">Cartas</span>
+      </button>
+      <button type="button" data-tab="anio-nuevo" onclick="switchTab('anio-nuevo')" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-burdeos/55 transition">
+        <span class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base transition-all">🎆</span>
+        <span class="text-[10px] font-medium">31 Dic</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT                                 -->
+  <!-- ========================================== -->
+  <script>
+    const CONFIG = {
+      startDate: '2026-02-14T11:00:00-05:00',
+      anniversaryDate: '2027-02-14T11:00:00-05:00',
+      nyeUnlockDate: '2026-12-31T23:59:00-05:00',
+
+      audioPath: 'audio/sonido.mp3',
+      puzzleImage: 'img/puzzle.jfif',
+      stitchImgTop: 'img/stitch1.png',
+      stitchImgSide: 'img/stitch2.png',
+      particles: ['💖', '✨', '💕', '🧸', '💙', '🌸'],
+
+      adventItems: [
+        {
+          id: 1,
+          icon: '⭐',
+          label: 'Recuerdo 1',
+          title: 'Desde que fluyó todo',
+          img: 'img/foto1.jfif',
+          text: 'Me da risa pensar cómo empezamos hablando hasta casi las 2 AM contándonos todo y mandándonos los mismos stickers. Yo te dije que había que esperar a que todo fluyera con el tiempo… y mira dónde estamos hoy: celebrando nuestro 2026 desde aquel 14 de febrero a las 11:00 AM.',
+          voucher: 'Vale por un abrazo infinito sin soltar (para quitar el frío).'
+        },
+        {
+          id: 2,
+          icon: '🧸',
+          label: 'Recuerdo 2',
+          title: 'Mi chiquita de 1.45',
+          img: 'img/foto2.jfif',
+          text: 'Te lo digo siempre y no me canso de repetírtelo: eres preciosa, con tus churos definidos, tus pecas, tu sonrisa y esa altura que te hace ser "chiquita pero peligrosa". Nunca vuelvas a dudar de lo linda que eres.',
+          voucher: 'Vale por un masaje relajante sin quejas y muchos mimos.'
+        },
+        {
+          id: 3,
+          icon: '💙',
+          label: 'Recuerdo 3',
+          title: 'Tu forma de querer',
+          img: 'img/foto3.jfif',
+          text: 'Amo cuando me escribes toda tierna con tu "Holi mi amorcito 🥺❤️ ¿ya comiste?" o cuando me dices que ya te vas a mimir. Ese corazón tan meloso, leal y detallista que tienes es mi lugar favorito en el mundo.',
+          voucher: 'Vale por esos frappés de colores pasteles en Mr. Joy.'
+        },
+        {
+          id: 4,
+          icon: '💖',
+          label: 'Recuerdo 4',
+          title: 'Nuestros planes locos',
+          img: 'img/foto4.jfif',
+          text: 'Desde reírnos de nuestras tonterías y hablar de jugar Roblox hasta soñar con exposiciones de Van Gogh, ir al cine y simplemente pasar tiempo juntos.',
+          voucher: 'Vale por una tarde de cine eligiendo tú la peli.'
+        },
+        {
+          id: 5,
+          icon: '🎁',
+          label: 'Recuerdo 5',
+          title: 'Lo orgulloso que estoy',
+          img: 'img/foto5.jfif',
+          text: 'Amo lo valiente que eres, tu forma de ser tan juiciosa en la universidad, esa mujer de casa tan dedicada y cómo, incluso con todo lo que haces, siempre te das el tiempo para amarme. Ya estás por graduarte de Licenciada en Economía y no puedo estar más orgulloso de ti y de verte cumplir tus metas.',
+          voucher: 'Vale por una cita sorpresa en enero 2027 para celebrar tus logros.'
+        },
+        {
+          id: 6,
+          icon: '📸',
+          label: 'Recuerdo 6',
+          title: 'Por mil fotos más',
+          img: 'img/foto6.jfif',
+          text: 'Cerrar este 2026 contigo es literalmente lo mejor que me ha pasado. Gracias por estar siempre conmigo y por hacerme sentir tan amado. Aquí seguimos, cumpliendo nuestras promesas.',
+          voucher: 'Vale por una sesión de fotos bien bonitas juntos.'
+        }
+      ],
+
+      quizQuestions: [
+        {
+          q: '¿Cuál es tu frase clásica antes de desaparecer por la noche?',
+          options: ['"Ya vuelvo"', '"Me voy a mimir"', '"Hablamos mañana"', '"Me quedé sin batería"'],
+          answer: 1,
+          cuteFail: '¡"Me voy a mimir"! Es tu clásico de todas las noches jajaja 🥰'
+        },
+        {
+          q: '¿Cuál es el juego que amamos?',
+          options: ['Call of Duty', 'Uno', 'Roblox'],
+          answer: 1,
+          cuteFail: '¡Uno! Nuestras partidas siempre son las mejores 🃏💖'
+        },
+        {
+          q: '¿Hasta qué hora nos quedábamos conversando al inicio cuando recién nos conocíamos?',
+          options: ['Hasta las 10 PM', 'Hasta las 11 PM', 'Hasta casi las 2 AM', 'No hablábamos de noche'],
+          answer: 2,
+          cuteFail: '¡Hasta casi las 2 AM! Y tú que decías que te dormías temprano jajaja 🥰'
+        },
+        {
+          q: '¿Qué día y a qué hora empezó oficialmente nuestra historia este 2026?',
+          options: ['14 de febrero a las 11:00 AM', '1 de enero a las 12:00 AM', '14 de febrero en la noche', '31 de diciembre'],
+          answer: 0,
+          cuteFail: '¡El 14 de febrero a las 11:00 AM! Una fecha y hora inolvidable 💖'
+        },
+        {
+          q: '¿Cuál es el gran logro que estás por cumplir en la universidad?',
+          options: ['Ser astronauta', 'Graduarte de Licenciada en Economía', 'Irte a vivir a la luna', 'Dejar de mimir'],
+          answer: 1,
+          cuteFail: '¡Graduarte de Licenciada en Economía! Estoy demasiado orgulloso de ti 😍✨'
+        }
+      ],
+
+      letters: [
+        {
+          icon: '🌙',
+          title: 'Ábrela si me extrañas estas fiestas',
+          subtitle: 'Pa cuando te sientas solita',
+          content: 'Mi amor, si hoy me extrañas un poquito y te dan ganas de un abrazo mío, recuerda que aunque sea un rato lejos, estás en mi mente todo el día. No te pongas triste mi niña, que muy pronto te veo para darte un abrazo bien fuerte de esos que te quitan todo el frío y llenarte de besitos. Te amo muchísimo.'
+        },
+        {
+          icon: '☁️',
+          title: 'Ábrela cuando tengas inseguridades',
+          subtitle: 'Léelo cada vez que dudes de ti',
+          content: 'Oye, chiquita: te lo dije desde los primeros días y te lo voy a repetir toda la vida. Deja de decirte cosas feas. Tus churos te quedan hermosos, tu carita, tus pecas, tu cuerpo, tu risa… todo tú me encanta. Eres una mujer increíble y yo estoy loco por ti tal y como eres. Ámate tanto como te amo yo.'
+        },
+        {
+          icon: '✨',
+          title: 'Lo que más amé de ti este 2026',
+          subtitle: 'Mis cosas favoritas de mi Pidaña',
+          content: 'Amé lo cariñosa y leal que eres conmigo, cómo te preocupas por mí con tu "¿ya comiste?" y tu forma tan única de hacerme reír hasta por stickers. Amé ver cómo creciste, cómo dejaste atrás todo lo que te hacía daño y cómo te convertiste en mi persona favorita y mi lugar seguro.'
+        },
+        {
+          icon: '💍',
+          title: 'Nuestra promesa para el 2027',
+          subtitle: 'Lo que nos espera juntos',
+          content: 'Tú y yo siempre estuvimos de acuerdo en que lo más importante en una relación son las promesas y la comunicación. Para este 2027 te prometo cumplir mi palabra cada día, apoyarte en tu graduación de Licenciada en Economía y en tu carrera, acompañarte en tus días difíciles y seguir eligiéndote con el corazón. Gracias por todo, mi amor.'
+        }
+      ],
+
+      nyeLetterParagraphs: [
+        'Mi amor... Feliz año nuevo 2027 ✨',
+        'Durante este 2026 me has demostrado lo valiosa que eres y la hermosa mujer que tengo a mi lado. Muchas gracias por todos esos momentos juntos, por esas sonrisas, esos abrazos que me reinician la vida y esos besos llenos de amor. Hemos experimentado cosas nuevas ambos y cada día le agradezco a Dios por haberte puesto en mi camino.',
+        'Contigo entendí realmente lo que es amar a alguien de verdad. Te has vuelto mi persona favorita y una mujer súper importante para mí: eres inteligente, hermosa, juiciosa, tierna, te juro que eres todo lo que siempre soñé.',
+        'Aunque hemos tenido problemas como cualquier pareja, lo más lindo de nosotros es que aprendemos más el uno del otro y así mejoramos juntos. Gracias por quedarte, por elegirme y por hacer de este 2026 el año más bonito de mi vida. Por un 2027 lleno de risas, metas cumplidas, tu graduación y mil recuerdos nuevos a tu lado.',
+        'Eres la mujer que quiero para toda la vida.'
+      ],
+      nyeSignature: 'Con todo mi amor,\nTu Will 💖'
+    };
+
+    const START_DATE = new Date(CONFIG.startDate);
+    const ANNIVERSARY_DATE = new Date(CONFIG.anniversaryDate);
+    const NYE_UNLOCK_DATE = new Date(CONFIG.nyeUnlockDate);
+
+    /* 1. FONDO DE PARTÍCULAS Y TOAST */
+    function initBackgroundParticles() {
+      const container = document.getElementById('bg-particles');
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = CONFIG.particles[Math.floor(Math.random() * CONFIG.particles.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (13 + Math.random() * 14) + 'px';
+        el.style.animationDuration = (9 + Math.random() * 12) + 's';
+        el.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    /* 2. MÚSICA DE FONDO */
+    const musicBtn = document.getElementById('music-toggle');
+    const musicVolume = document.getElementById('music-volume');
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.src = CONFIG.audioPath;
+    bgMusic.volume = musicVolume ? parseFloat(musicVolume.value) : 0.5;
+    let isPlaying = false;
+
+    if (musicVolume) {
+      musicVolume.addEventListener('input', (e) => {
+        const vol = parseFloat(e.target.value);
+        bgMusic.volume = vol;
+        const onIcon = document.getElementById('music-icon-on');
+        if (onIcon && isPlaying) {
+          onIcon.textContent = vol === 0 ? '🔇' : '🔊';
+        }
+      });
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        const p = bgMusic.play();
+        if (p !== undefined) {
+          p.then(() => {
+            isPlaying = true;
+            updateMusicUI();
+            showToast('🎵 Música activada');
+          }).catch(() => {
+            showToast(`Coloca tu canción en ${CONFIG.audioPath} 🎶`);
+          });
+        }
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        updateMusicUI();
+      }
+    });
+
+    function updateMusicUI() {
+      document.getElementById('music-icon-on').classList.toggle('hidden', !isPlaying);
+      document.getElementById('music-icon-off').classList.toggle('hidden', isPlaying);
+      musicBtn.classList.toggle('music-playing', isPlaying);
+    }
+
+    /* 3. NAVEGACIÓN ENTRE PESTAÑAS */
+    let currentTab = 'inicio';
+    function switchTab(tabId) {
+      if (tabId === currentTab) return;
+      const oldPanel = document.getElementById('tab-' + currentTab);
+      const newPanel = document.getElementById('tab-' + tabId);
+      if (!newPanel) return;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      if (oldPanel) {
+        oldPanel.classList.remove('visible');
+        setTimeout(() => {
+          oldPanel.classList.remove('active');
+          newPanel.classList.add('active');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              newPanel.classList.add('visible');
+            });
+          });
+          currentTab = tabId;
+          if (tabId === 'juegos') {
+            setTimeout(() => {
+              initScratchCardIfNeeded();
+              initStitchGameCanvas();
+            }, 60);
+          }
+        }, 200);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* 4. MINI-JUEGO 2D: STITCH ATRAPA CORAZONES */
+    let stitchAudioCtx = null;
+    let stitchBgmTimer = null;
+
+    function ensureStitchAudio() {
+      if (!stitchAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) stitchAudioCtx = new AudioCtx();
+      }
+      if (stitchAudioCtx && stitchAudioCtx.state === 'suspended') {
+        stitchAudioCtx.resume();
+      }
+    }
+
+    function playStitchTone(freq, duration, type = 'triangle', volume = 0.08, endFreq = null) {
+      if (!stitchAudioCtx) return;
+      const osc = stitchAudioCtx.createOscillator();
+      const gain = stitchAudioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, stitchAudioCtx.currentTime);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, stitchAudioCtx.currentTime + duration);
+      }
+      gain.gain.setValueAtTime(volume, stitchAudioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, stitchAudioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(stitchAudioCtx.destination);
+      osc.start();
+      osc.stop(stitchAudioCtx.currentTime + duration);
+    }
+
+    function playCatchSound(isFlower) {
+      ensureStitchAudio();
+      if (isFlower) {
+        playStitchTone(660, 0.09, 'sine', 0.09, 988);
+        setTimeout(() => playStitchTone(988, 0.14, 'triangle', 0.09, 1318), 65);
+      } else {
+        playStitchTone(523, 0.12, 'sine', 0.09, 784);
+      }
+    }
+
+    function playHitSound() {
+      ensureStitchAudio();
+      playStitchTone(220, 0.18, 'sawtooth', 0.07, 90);
+    }
+
+    function playGameOverSound() {
+      ensureStitchAudio();
+      const notes = [392, 349, 311, 261];
+      notes.forEach((n, i) => {
+        setTimeout(() => playStitchTone(n, 0.2, 'square', 0.06, n * 0.85), i * 150);
+      });
+    }
+
+    function startStitchBgm() {
+      stopStitchBgm();
+      ensureStitchAudio();
+      const melody = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1046, 784, 659, 587, 494];
+      let step = 0;
+      stitchBgmTimer = setInterval(() => {
+        if (!stitchGame.running) {
+          stopStitchBgm();
+          return;
+        }
+        const note = melody[step % melody.length];
+        playStitchTone(note, 0.13, 'triangle', 0.032);
+        step++;
+      }, 210);
+    }
+
+    function stopStitchBgm() {
+      if (stitchBgmTimer) {
+        clearInterval(stitchBgmTimer);
+        stitchBgmTimer = null;
+      }
+    }
+
+    let stitchGame = {
+      running: false,
+      score: 0,
+      lives: 3,
+      playerX: 160,
+      targetX: null,
+      items: [],
+      spawnTimer: 0,
+      rafId: null,
+      moveLeft: false,
+      moveRight: false
+    };
+
+    function initStitchGameCanvas() {
+      const canvas = document.getElementById('stitch-game-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      stitchGame.playerX = canvas.width / 2;
+      drawStitchGameFrame(canvas.getContext('2d'), canvas.width, canvas.height);
+
+      const moveToClientX = (clientX) => {
+        const r = canvas.getBoundingClientRect();
+        stitchGame.targetX = Math.max(28, Math.min(canvas.width - 28, clientX - r.left));
+      };
+
+      canvas.onmousemove = (e) => {
+        if (stitchGame.running) moveToClientX(e.clientX);
+      };
+      canvas.ontouchmove = (e) => {
+        if (stitchGame.running && e.touches[0]) {
+          e.preventDefault();
+          moveToClientX(e.touches[0].clientX);
+        }
+      };
+      canvas.ontouchstart = (e) => {
+        if (stitchGame.running && e.touches[0]) {
+          moveToClientX(e.touches[0].clientX);
+        }
+      };
+
+      const leftBtn = document.getElementById('stitch-left-btn');
+      const rightBtn = document.getElementById('stitch-right-btn');
+      if (leftBtn && rightBtn) {
+        leftBtn.onmousedown = leftBtn.ontouchstart = (e) => { e.preventDefault(); stitchGame.moveLeft = true; stitchGame.targetX = null; };
+        leftBtn.onmouseup = leftBtn.onmouseleave = leftBtn.ontouchend = () => { stitchGame.moveLeft = false; };
+        rightBtn.onmousedown = rightBtn.ontouchstart = (e) => { e.preventDefault(); stitchGame.moveRight = true; stitchGame.targetX = null; };
+        rightBtn.onmouseup = rightBtn.onmouseleave = rightBtn.ontouchend = () => { stitchGame.moveRight = false; };
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!stitchGame.running) return;
+      if (e.key === 'ArrowLeft') { stitchGame.moveLeft = true; stitchGame.targetX = null; }
+      if (e.key === 'ArrowRight') { stitchGame.moveRight = true; stitchGame.targetX = null; }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft') stitchGame.moveLeft = false;
+      if (e.key === 'ArrowRight') stitchGame.moveRight = false;
+    });
+
+    function startStitchGame() {
+      initStitchGameCanvas();
+      stitchGame.running = true;
+      stitchGame.score = 0;
+      stitchGame.lives = 3;
+      stitchGame.items = [];
+      stitchGame.spawnTimer = 0;
+      stitchGame.targetX = null;
+      document.getElementById('stitch-game-score').textContent = 'Puntos: 0';
+      document.getElementById('stitch-game-lives').textContent = '❤️❤️❤️';
+      document.getElementById('stitch-game-overlay').classList.add('hidden');
+      startStitchBgm();
+      if (stitchGame.rafId) cancelAnimationFrame(stitchGame.rafId);
+      stitchGameLoop();
+    }
+
+    function drawMiniStitch(ctx, x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = '#3B82F6';
+      ctx.strokeStyle = '#1D4ED8';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(-20, -10, 12, 7, -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(20, -10, 12, 7, 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FBCFE8';
+      ctx.beginPath(); ctx.ellipse(-20, -10, 7, 4, -0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(20, -10, 7, 4, 0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#60A5FA';
+      ctx.beginPath(); ctx.ellipse(0, 0, 19, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#BAE6FD';
+      ctx.beginPath(); ctx.ellipse(-8, -1, 6, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(8, -1, 6, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath(); ctx.ellipse(-7, -1, 3.8, 4.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(7, -1, 3.8, 4.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(-8.5, -3, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(5.5, -3, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1E3A8A';
+      ctx.beginPath(); ctx.ellipse(0, 4.5, 4, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 6.5, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = '#1E3A8A'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawStitchGameFrame(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.75)';
+      ctx.fillRect(0, h - 18, w, 18);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '24px serif';
+      stitchGame.items.forEach((it) => ctx.fillText(it.emoji, it.x, it.y));
+      drawMiniStitch(ctx, stitchGame.playerX, h - 28);
+    }
+
+    function stitchGameLoop() {
+      if (!stitchGame.running) return;
+      const canvas = document.getElementById('stitch-game-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const speed = 6.5;
+      if (stitchGame.moveLeft) stitchGame.playerX -= speed;
+      if (stitchGame.moveRight) stitchGame.playerX += speed;
+      if (stitchGame.targetX !== null) {
+        stitchGame.playerX += (stitchGame.targetX - stitchGame.playerX) * 0.25;
+      }
+      stitchGame.playerX = Math.max(28, Math.min(w - 28, stitchGame.playerX));
+
+      const level = Math.min(10, Math.floor(stitchGame.score / 8));
+      const spawnInterval = Math.max(15, 38 - level * 2.2);
+      stitchGame.spawnTimer++;
+      if (stitchGame.spawnTimer > spawnInterval) {
+        stitchGame.spawnTimer = 0;
+        const roll = Math.random();
+        const badChance = Math.min(0.55, 0.25 + level * 0.03);
+        let type = 'good', emoji = '💖', pts = 1;
+        if (roll < badChance) { type = 'bad'; emoji = '⛈️'; pts = 0; }
+        else if (roll < badChance + 0.30) { type = 'good'; emoji = '🌺'; pts = 2; }
+        stitchGame.items.push({
+          x: 20 + Math.random() * (w - 40),
+          y: -16,
+          vy: 2.3 + Math.random() * 1.6 + Math.min(4.5, stitchGame.score * 0.075),
+          type,
+          emoji,
+          pts
+        });
+      }
+
+      for (let i = stitchGame.items.length - 1; i >= 0; i--) {
+        const it = stitchGame.items[i];
+        it.y += it.vy;
+        const dx = Math.abs(it.x - stitchGame.playerX);
+        const dy = Math.abs(it.y - (h - 30));
+        if (dx < 28 && dy < 24) {
+          if (it.type === 'good') {
+            stitchGame.score += it.pts;
+            playCatchSound(it.emoji === '🌺');
+            document.getElementById('stitch-game-score').textContent = `Puntos: ${stitchGame.score}`;
+          } else {
+            stitchGame.lives--;
+            document.getElementById('stitch-game-lives').textContent = '❤️'.repeat(Math.max(0, stitchGame.lives));
+            if (stitchGame.lives <= 0) {
+              stitchGame.running = false;
+              stopStitchBgm();
+              playGameOverSound();
+              const overlay = document.getElementById('stitch-game-overlay');
+              overlay.classList.remove('hidden');
+              overlay.innerHTML = `
+                <span class="text-4xl">🎉💙</span>
+                <p class="text-sm font-bold text-white drop-shadow">¡Juntaste ${stitchGame.score} puntos de amor!</p>
+                <button type="button" onclick="startStitchGame()" class="magnify-btn px-5 py-2 rounded-2xl bg-gradient-to-r from-blue-600 to-pink-500 text-white text-xs font-bold shadow-lg">
+                  🔄 Jugar de nuevo
+                </button>
+              `;
+              launchConfetti(35);
+              return;
+            } else {
+              playHitSound();
+            }
+          }
+          stitchGame.items.splice(i, 1);
+          continue;
+        }
+        if (it.y > h + 20) stitchGame.items.splice(i, 1);
+      }
+
+      drawStitchGameFrame(ctx, w, h);
+      stitchGame.rafId = requestAnimationFrame(stitchGameLoop);
+    }
+
+    /* 5. CONTADORES EN VIVO (INICIO Y 31 DIC) */
+    function pad2(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+    }
+
+    function updateCounters() {
+      const now = new Date();
+
+      // Contador desde START_DATE
+      const diffMs = Math.max(0, now - START_DATE);
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalDays = Math.floor(totalSeconds / 86400);
+      const months = Math.floor(totalDays / 30.4375);
+      const days = Math.floor(totalDays - months * 30.4375);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const elMonths = document.getElementById('cnt-months');
+      const elDays = document.getElementById('cnt-days');
+      const elHours = document.getElementById('cnt-hours');
+      const elMinutes = document.getElementById('cnt-minutes');
+      const elSeconds = document.getElementById('cnt-seconds');
+      if (elMonths) elMonths.textContent = months;
+      if (elDays) elDays.textContent = days;
+      if (elHours) elHours.textContent = pad2(hours);
+      if (elMinutes) elMinutes.textContent = pad2(minutes);
+      if (elSeconds) elSeconds.textContent = pad2(seconds);
+
+      // Barra de progreso hacia el primer año
+      const totalYearMs = Math.max(1, ANNIVERSARY_DATE - START_DATE);
+      const pct = Math.min(100, Math.max(0, ((now - START_DATE) / totalYearMs) * 100));
+      const bar = document.getElementById('progress-bar');
+      const pctEl = document.getElementById('progress-percent');
+      if (bar) bar.style.width = pct.toFixed(2) + '%';
+      if (pctEl) pctEl.textContent = pct.toFixed(2) + '%';
+
+      // Contador hacia 31 Dic 23:59
+      const nyeDiff = NYE_UNLOCK_DATE - now;
+      if (nyeDiff <= 0) {
+        const locked = document.getElementById('nye-locked');
+        if (locked && !locked.classList.contains('hidden')) {
+          unlockNYE();
+        }
+      } else {
+        const nyeSec = Math.max(0, Math.floor(nyeDiff / 1000));
+        const d = Math.floor(nyeSec / 86400);
+        const h = Math.floor((nyeSec % 86400) / 3600);
+        const m = Math.floor((nyeSec % 3600) / 60);
+        const s = nyeSec % 60;
+        const nd = document.getElementById('nye-days');
+        const nh = document.getElementById('nye-hours');
+        const nm = document.getElementById('nye-minutes');
+        const ns = document.getElementById('nye-seconds');
+        if (nd) nd.textContent = pad2(d);
+        if (nh) nh.textContent = pad2(h);
+        if (nm) nm.textContent = pad2(m);
+        if (ns) ns.textContent = pad2(s);
+      }
+    }
+
+    /* 6. MODAL GENÉRICO */
+    function openModal(title, htmlContent) {
+      const overlay = document.getElementById('modal-overlay');
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+      if (!overlay || !titleEl || !bodyEl) return;
+      titleEl.textContent = title;
+      bodyEl.innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(() => overlay.classList.add('open'));
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      if (!overlay) return;
+      overlay.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }, 260);
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target && e.target.id === 'modal-overlay') closeModal();
+    }
+
+    /* 7. CALENDARIO DE ADVIENTO */
+    let openedAdvent = {};
+
+    function renderAdventCalendar() {
+      const grid = document.getElementById('advent-grid');
+      if (!grid) return;
+      grid.innerHTML = CONFIG.adventItems.map((item) => `
+        <button type="button" onclick="openAdventItem(${item.id})"
+          class="advent-box ${openedAdvent[item.id] ? 'opened' : 'glass-card'} magnify-btn rounded-3xl p-4 flex flex-col items-center justify-center text-center gap-2 min-h-[124px]">
+          <span class="text-3xl">${item.icon}</span>
+          <span class="font-serif text-sm font-bold text-burdeos leading-tight">${item.label}</span>
+          <span class="text-[10px] text-burdeos/70 font-medium">${openedAdvent[item.id] ? 'Abierto ✨' : 'Toca para abrir'}</span>
+        </button>
+      `).join('');
+    }
+
+    function openAdventItem(id) {
+      const item = CONFIG.adventItems.find((x) => x.id === id);
+      if (!item) return;
+      openedAdvent[id] = true;
+      renderAdventCalendar();
+      const serial = String(item.id).padStart(3, '0');
+      openModal(`${item.icon} ${item.title}`, `
+        <div class="zoom-stage bg-blue-50 border border-blue-200/80 min-h-[160px] flex items-center justify-center" onclick="this.classList.toggle('is-zoomed')">
+          <img src="${item.img}" alt="${item.title}" class="w-full max-h-60 object-cover rounded-2xl"
+            onerror="this.parentElement.innerHTML='<div class=&quot;p-6 text-center text-xs text-burdeos/70&quot;><div class=&quot;text-3xl mb-1&quot;>${item.icon}</div>Guarda tu foto en ${item.img}</div>'" />
+        </div>
+        <p class="text-xs leading-relaxed text-burdeos/85">${item.text}</p>
+        <div class="flex items-stretch gap-2 pt-1">
+          <div class="golden-ticket flex-1">
+            <div class="ticket-notch-top"></div>
+            <div class="ticket-notch-bottom"></div>
+            <div class="w-[72px] shrink-0 flex flex-col items-center justify-center border-r-2 border-dashed border-amber-800/40 px-1 py-2 text-center">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-amber-900">VIP</span>
+              <span class="font-serif text-xs font-bold">#${serial}</span>
+            </div>
+            <div class="flex-1 p-2.5 pl-3 flex flex-col justify-center">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-amber-900">Boleto Dorado</span>
+              <p class="text-[11px] font-semibold leading-snug text-amber-950">${item.voucher}</p>
+            </div>
+          </div>
+          <button type="button" onclick="downloadVoucher(${item.id})" title="Descargar boleto"
+            class="shrink-0 w-12 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex flex-col items-center justify-center shadow-md active:scale-95 transition">
+            <span class="text-base">📥</span>
+            <span class="text-[9px]">Guardar</span>
+          </button>
+        </div>
+      `);
+    }
+
+    function downloadVoucher(id) {
+      const item = CONFIG.adventItems.find((x) => x.id === id);
+      if (!item) return;
+      const serial = String(item.id).padStart(3, '0');
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 280;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#FEF3C7');
+      grad.addColorStop(0.5, '#F59E0B');
+      grad.addColorStop(1, '#FFFBEB');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#B45309';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(160, 12);
+      ctx.lineTo(160, canvas.height - 12);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#451A03';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 26px Poppins, sans-serif';
+      ctx.fillText('VIP', 88, 125);
+      ctx.font = 'bold 30px Georgia, serif';
+      ctx.fillText('#' + serial, 88, 165);
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 18px Poppins, sans-serif';
+      ctx.fillStyle = '#78350F';
+      ctx.fillText('BOLETO DORADO • PARA CAROLINA', 190, 82);
+      ctx.fillStyle = '#451A03';
+      ctx.font = 'bold 26px Georgia, serif';
+      const words = item.voucher.split(' ');
+      let line = '', y = 135;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > 480 && i > 0) {
+          ctx.fillText(line.trim(), 190, y);
+          line = words[i] + ' ';
+          y += 34;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), 190, y);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const fileName = `boleto-dorado-${serial}.png`;
+      const showPreviewForSave = () => {
+        openModal(`🎟️ Boleto Dorado #${serial}`, `
+          <div class="space-y-3 text-center">
+            <img src="${dataUrl}" alt="Boleto Dorado #${serial}" class="w-full rounded-2xl border-2 border-amber-500 shadow-md" />
+            <p class="text-xs text-burdeos/80 font-medium">
+              En iPhone/Safari: mantén presionada la imagen y toca <strong>"Guardar en Fotos"</strong> 📱💖
+            </p>
+          </div>
+        `);
+      };
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (canvas.toBlob && navigator.share && isIOS) {
+        canvas.toBlob((blob) => {
+          if (!blob) { showPreviewForSave(); return; }
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: `Boleto Dorado #${serial}` }).catch(showPreviewForSave);
+          } else {
+            showPreviewForSave();
+          }
+        }, 'image/png');
+      } else {
+        const a = document.createElement('a');
+        a.download = fileName;
+        a.href = dataUrl;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => document.body.removeChild(a), 150);
+        showToast('📥 Boleto dorado guardado');
+      }
+    }
+
+    /* 8. QUIZ INTERACTIVO */
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const progress = document.getElementById('quiz-progress');
+      if (!container || !progress) return;
+      if (quizIndex >= CONFIG.quizQuestions.length) {
+        progress.textContent = '¡Listo!';
+        container.innerHTML = `
+          <div class="text-center space-y-2 py-2">
+            <div class="text-4xl">🎉💖</div>
+            <p class="font-serif text-lg font-bold text-burdeos">¡Sacaste ${quizScore} de ${CONFIG.quizQuestions.length}!</p>
+            <p class="text-xs text-burdeos/75">Te amo muchísimo, mi chiquita.</p>
+            <button type="button" onclick="quizIndex=0;quizScore=0;renderQuiz();" class="magnify-btn mt-2 px-4 py-2 rounded-2xl bg-burdeos text-crema text-xs font-medium">
+              🔄 Volver a jugar
+            </button>
+          </div>`;
+        return;
+      }
+      const q = CONFIG.quizQuestions[quizIndex];
+      progress.textContent = `${quizIndex + 1} / ${CONFIG.quizQuestions.length}`;
+      container.innerHTML = `
+        <p class="text-xs font-semibold text-burdeos leading-relaxed">${q.q}</p>
+        <div class="space-y-2">
+          ${q.options.map((opt, idx) => `
+            <button type="button" onclick="answerQuiz(${idx})"
+              class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-white/90 hover:bg-blue-50 border border-blue-200 text-xs font-medium text-burdeos transition active:scale-[0.98]">
+              ${opt}
+            </button>`).join('')}
+        </div>`;
+    }
+
+    function answerQuiz(idx) {
+      const q = CONFIG.quizQuestions[quizIndex];
+      if (!q) return;
+      if (idx === q.answer) {
+        quizScore++;
+        showToast('¡Correcto, mi amor! 💖');
+        launchConfetti(18);
+      } else {
+        showToast(q.cuteFail);
+      }
+      quizIndex++;
+      setTimeout(renderQuiz, 650);
+    }
+
+    /* 9. RASPA Y GANA */
+    let scratchReady = false;
+
+    function initScratchCardIfNeeded() {
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas || scratchReady) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      resetScratchCard();
+
+      const ctx = canvas.getContext('2d');
+      let scratching = false;
+      const scratchAt = (x, y) => {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      };
+      canvas.onmousedown = canvas.ontouchstart = (e) => { scratching = true; const p = getPos(e); scratchAt(p.x, p.y); };
+      canvas.onmousemove = canvas.ontouchmove = (e) => { if (!scratching) return; e.preventDefault(); const p = getPos(e); scratchAt(p.x, p.y); };
+      window.addEventListener('mouseup', () => { scratching = false; });
+      window.addEventListener('touchend', () => { scratching = false; });
+      scratchReady = true;
+    }
+
+    function resetScratchCard() {
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.globalCompositeOperation = 'source-over';
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#FDE68A');
+      grad.addColorStop(0.5, '#F59E0B');
+      grad.addColorStop(1, '#FCD34D');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#78350F';
+      ctx.font = 'bold 14px Poppins, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ Raspa aquí con tu dedo ✨', canvas.width / 2, canvas.height / 2 + 5);
+    }
+
+    /* 10. ROMPECABEZAS 3x3 */
+    let puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let puzzleMoves = 0;
+
+    function preloadPuzzleImage() {
+      const img = new Image();
+      img.src = CONFIG.puzzleImage;
+    }
+
+    function renderPuzzle() {
+      const board = document.getElementById('puzzle-board');
+      const movesEl = document.getElementById('puzzle-moves');
+      if (!board) return;
+      if (movesEl) movesEl.textContent = `Movimientos: ${puzzleMoves}`;
+      board.innerHTML = '';
+      puzzleTiles.forEach((tile, idx) => {
+        const div = document.createElement('button');
+        div.type = 'button';
+        if (tile === 8) {
+          div.className = 'rounded-xl bg-burdeos/10 border border-dashed border-burdeos/25';
+        } else {
+          const row = Math.floor(tile / 3);
+          const col = tile % 3;
+          div.className = 'puzzle-tile rounded-xl shadow-sm border border-white/80 overflow-hidden';
+          div.style.backgroundImage = `url('${CONFIG.puzzleImage}')`;
+          div.style.backgroundSize = '300% 300%';
+          div.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+          div.onclick = () => movePuzzleTile(idx);
+        }
+        board.appendChild(div);
+      });
+    }
+
+    function movePuzzleTile(idx) {
+      const emptyIdx = puzzleTiles.indexOf(8);
+      const r1 = Math.floor(idx / 3), c1 = idx % 3;
+      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+      [puzzleTiles[idx], puzzleTiles[emptyIdx]] = [puzzleTiles[emptyIdx], puzzleTiles[idx]];
+      puzzleMoves++;
+      renderPuzzle();
+      if (puzzleTiles.every((v, i) => v === i)) {
+        showToast('¡Lo armaste, mi amor! 🧩💖');
+        launchConfetti(45);
+      }
+    }
+
+    function shufflePuzzle() {
+      puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      for (let i = 0; i < 40; i++) {
+        const emptyIdx = puzzleTiles.indexOf(8);
+        const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
+        const neighbors = [];
+        if (r > 0) neighbors.push(emptyIdx - 3);
+        if (r < 2) neighbors.push(emptyIdx + 3);
+        if (c > 0) neighbors.push(emptyIdx - 1);
+        if (c < 2) neighbors.push(emptyIdx + 1);
+        const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+        [puzzleTiles[emptyIdx], puzzleTiles[pick]] = [puzzleTiles[pick], puzzleTiles[emptyIdx]];
+      }
+      puzzleMoves = 0;
+      renderPuzzle();
+    }
+
+    /* 11. BUZÓN DE CARTITAS */
+    function renderEnvelopes() {
+      const list = document.getElementById('envelopes-list');
+      if (!list) return;
+      list.innerHTML = CONFIG.letters.map((l, idx) => `
+        <button type="button" onclick="openLetter(${idx})"
+          class="glass-card magnify-btn w-full rounded-3xl p-4 flex items-center gap-3.5 text-left">
+          <div class="w-12 h-12 rounded-2xl bg-rosa-suave border border-dorado-suave/60 flex items-center justify-center text-2xl shrink-0">
+            ${l.icon}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-serif text-sm font-bold text-burdeos leading-snug">${l.title}</h3>
+            <p class="text-[11px] text-burdeos/70 truncate">${l.subtitle}</p>
+          </div>
+          <span class="text-burdeos/50 text-lg">›</span>
+        </button>
+      `).join('');
+    }
+
+    function openLetter(idx) {
+      const l = CONFIG.letters[idx];
+      if (!l) return;
+      openModal(`${l.icon} ${l.title}`, `
+        <p class="text-xs leading-relaxed text-burdeos/90 bg-white/80 p-4 rounded-2xl border border-blue-200/70">${l.content}</p>
+      `);
+    }
+
+    /* 12. CARTA 31 DE DICIEMBRE 23:59 (SOLO BOTÓN -> INTRO 3s -> 2027 -> CARTA) */
+    function renderNYELetter() {
+      const container = document.getElementById('nye-modal-letter-body');
+      if (!container) return;
+      const paras = CONFIG.nyeLetterParagraphs.map((p, i) =>
+        i === 0 ? `<p class="text-amber-300 font-bold text-sm">${p}</p>` : `<p>${p}</p>`
+      ).join('');
+      container.innerHTML = `
+        ${paras}
+        <p class="font-serif italic text-lg font-bold text-amber-300 text-center pt-2">
+          TE AMO MI AMOR<br>FELIZ AÑO 2027
+        </p>
+        <p class="font-serif italic text-sm text-pink-200 text-right pt-1 whitespace-pre-line">${CONFIG.nyeSignature}</p>
+      `;
+    }
+
+    function unlockNYE() {
+      const locked = document.getElementById('nye-locked');
+      const unlocked = document.getElementById('nye-unlocked');
+      if (locked) locked.classList.add('hidden');
+      if (unlocked) unlocked.classList.remove('hidden');
+    }
+
+    function startNYEIntro() {
+      renderNYELetter();
+      const overlay = document.getElementById('nye-intro-overlay');
+      const countStage = document.getElementById('nye-countdown-stage');
+      const letterStage = document.getElementById('nye-letter-stage');
+      const numEl = document.getElementById('nye-countdown-num');
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      countStage.classList.remove('hidden');
+      letterStage.classList.add('hidden');
+
+      let count = 3;
+      numEl.textContent = count;
+      launchFireworksBurst();
+
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          numEl.textContent = count;
+          launchFireworksBurst();
+        } else {
+          clearInterval(timer);
+          countStage.classList.add('hidden');
+          letterStage.classList.remove('hidden');
+          launchFireworksBurst();
+          setTimeout(launchFireworksBurst, 700);
+        }
+      }, 1000);
+    }
+
+    function closeNYEIntro() {
+      const overlay = document.getElementById('nye-intro-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    /* 13. CONFETI Y FUEGOS ARTIFICIALES */
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let fxParticles = [];
+    let fxAnimating = false;
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function launchConfetti(count = 40) {
+      const colors = ['#6B1D34', '#E6C27A', '#F7C6D0', '#E88AA0', '#FFF8F3', '#B88D3E'];
+      for (let i = 0; i < count; i++) {
+        fxParticles.push({
+          x: Math.random() * fxCanvas.width,
+          y: -10,
+          vx: (Math.random() - 0.5) * 6,
+          vy: 2 + Math.random() * 5,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.01,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10,
+          shape: 'rect'
+        });
+      }
+      startFxLoop();
+    }
+
+    function launchFireworksBurst() {
+      const colors = ['#FFD700', '#FF6B9D', '#FFF8F3', '#E6C27A', '#F7C6D0', '#E88AA0'];
+      for (let b = 0; b < 4; b++) {
+        const cx = fxCanvas.width * (0.2 + Math.random() * 0.6);
+        const cy = fxCanvas.height * (0.15 + Math.random() * 0.35);
+        for (let i = 0; i < 36; i++) {
+          const angle = (Math.PI * 2 * i) / 36 + Math.random() * 0.2;
+          const speed = 2 + Math.random() * 5;
+          fxParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 3 + Math.random() * 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            shape: 'circle'
+          });
+        }
+      }
+      startFxLoop();
+    }
+
+    function startFxLoop() {
+      if (fxAnimating) return;
+      fxAnimating = true;
+      requestAnimationFrame(fxLoop);
+    }
+
+    function fxLoop() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      fxParticles = fxParticles.filter((p) => p.alpha > 0.02);
+
+      fxParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.alpha -= p.decay;
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.fillStyle = p.color;
+        if (p.shape === 'circle') {
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else {
+          fxCtx.translate(p.x, p.y);
+          p.rot += p.vrot;
+          fxCtx.rotate((p.rot * Math.PI) / 180);
+          fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        }
+        fxCtx.restore();
+      });
+
+      if (fxParticles.length > 0) {
+        requestAnimationFrame(fxLoop);
+      } else {
+        fxAnimating = false;
+      }
+    }
+
+    /* 14. INICIALIZACIÓN */
+    function initStitchDecorations() {
+      const sideImg = document.getElementById('stitch-img-side');
+      const sideSvg = document.getElementById('stitch-svg-side');
+      if (CONFIG.stitchImgSide && sideImg) {
+        sideImg.onload = () => {
+          sideImg.classList.remove('hidden');
+          if (sideSvg) sideSvg.classList.add('hidden');
+        };
+        sideImg.onerror = () => {
+          sideImg.classList.add('hidden');
+          if (sideSvg) sideSvg.classList.remove('hidden');
+        };
+        sideImg.src = CONFIG.stitchImgSide;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initBackgroundParticles();
+      initStitchDecorations();
+      updateCounters();
+      setInterval(updateCounters, 1000);
+      renderAdventCalendar();
+      renderQuiz();
+      preloadPuzzleImage();
+      shufflePuzzle();
+      renderEnvelopes();
+      renderNYELetter();
+    });
+  </script>
+</body>
+</html>
